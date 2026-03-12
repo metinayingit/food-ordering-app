@@ -1,0 +1,589 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Inter', sans-serif !important;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background-color: #f3f4f6;
+	color: #1f2937;
+	overflow-x: hidden;
+}
+
+/* ==========================================
+   NAVBAR (MENÜ)
+   ========================================== */
+.navbar {
+	width: 100%;
+	top: 0;
+	position: fixed;
+	background-color: #ffffff;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+	z-index: 1000;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 80px;
+	padding: 0 40px;
+}
+
+.navbar ul {
+	display: flex;
+	list-style: none;
+	align-items: center;
+	width: 100%;
+}
+
+.navbar li a {
+	text-decoration: none;
+	color: #4b5563;
+	font-weight: 600;
+	padding: 10px 20px;
+	border-radius: 6px;
+	transition: 0.2s;
+	cursor: pointer;
+}
+
+.navbar li a:hover {
+	background-color: #eff6ff;
+	color: #2563eb;
+}
+
+.auth-buttons {
+	margin-left: auto;
+	display: flex;
+	gap: 10px;
+}
+
+.navbar li a.btn-primary {
+	background-color: #2563eb;
+	color: #ffffff !important;
+	transition: all 0.2s ease;
+}
+
+.navbar li a.btn-primary:hover {
+	filter: brightness(0.85);
+	color: #ffffff !important;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   SAYFA YAPISI VE ÜRÜNLER
+   ========================================== */
+.page-section {
+	min-height: 100vh;
+	padding: 120px 40px 40px;
+	display: none;
+}
+
+.page-section.active {
+	display: block;
+}
+
+.products-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 30px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.product-card {
+	background: #ffffff;
+	border-radius: 12px;
+	padding: 20px;
+	text-align: center;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+	border: 1px solid #e5e7eb;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+	height: 120px;
+	object-fit: contain;
+	margin-bottom: 15px;
+}
+
+.product-card h3 {
+	font-size: 18px;
+	margin-bottom: 10px;
+}
+
+.product-card .price {
+	color: #10b981;
+	font-weight: 700;
+	font-size: 20px;
+	margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+	background-color: #10b981;
+	color: white;
+	border: none;
+	padding: 10px 20px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-weight: 600;
+	width: 100%;
+	transition: 0.2s;
+}
+
+.add-to-cart-btn:hover {
+	background-color: #059669;
+}
+
+/* ==========================================
+   AÇILIR PENCERELER (MODALS) VE FORMLAR
+   ========================================== */
+.modal-overlay {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(17, 24, 39, 0.6);
+	backdrop-filter: blur(4px);
+	z-index: 2000;
+	justify-content: center;
+	align-items: center;
+}
+
+.modal-content {
+	background: #ffffff;
+	padding: 30px;
+	border-radius: 12px;
+	width: 400px;
+	position: relative;
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+	max-height: 90vh;
+	overflow-y: auto;
+}
+
+.close-modal {
+	position: absolute;
+	top: 15px;
+	right: 20px;
+	font-size: 24px;
+	cursor: pointer;
+	color: #9ca3af;
+}
+
+.close-modal:hover {
+	color: #ef4444;
+}
+
+.form-group {
+	margin-bottom: 15px;
+	text-align: left;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #374151;
+}
+
+.form-control {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	outline: none;
+}
+
+.form-control:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.quantity-control {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+	margin-bottom: 20px;
+}
+
+.quantity-btn {
+	background: #f3f4f6;
+	border: none;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+.quantity-input {
+	width: 40px;
+	text-align: center;
+	border: none;
+	font-size: 18px;
+	font-weight: bold;
+}
+
+/* ==========================================
+   TOAST BİLDİRİMLERİ (AŞAĞIDAN ÇIKAN MESAJ)
+   ========================================== */
+#toast {
+	visibility: hidden;
+	min-width: 250px;
+	background-color: #333;
+	color: #fff;
+	text-align: center;
+	border-radius: 8px;
+	padding: 16px;
+	position: fixed;
+	z-index: 3000;
+	left: 50%;
+	bottom: 30px;
+	font-size: 16px;
+	font-weight: 500;
+	transform: translateX(-50%);
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#toast.show {
+	visibility: visible;
+	-webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+	animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+.cart-badge {
+	background-color: #ef4444;
+	color: white;
+	border-radius: 50%;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: bold;
+	margin-left: 5px;
+	vertical-align: middle;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   ABOUT (HAKKIMDA) KISMI (YUKARI YAPIŞMA SORUNU ÇÖZÜLDÜ)
+   ========================================== */
+.about-container {
+	max-width: 800px;
+	margin: 200px auto;
+	/* 0 auto yerine 60px auto yaptık, böylece yukarıdan boşluk oluştu! */
+	background: #ffffff;
+	padding: 40px;
+	border-radius: 12px;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+	text-align: center;
+	border: 1px solid #e5e7eb;
+}
+
+.about-container h2 {
+	font-size: 28px;
+	color: #111827;
+	margin-bottom: 30px;
+	font-weight: 700;
+}
+
+.social-badges {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	flex-wrap: wrap;
+	margin-top: 20px;
+}
+
+.badge-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 24px;
+	border-radius: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+	color: #ffffff;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.badge-btn svg {
+	transition: transform 0.3s ease;
+}
+
+.badge-btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.badge-btn:hover svg {
+	transform: scale(1.1);
+}
+
+.badge-btn.github {
+	background-color: #24292e;
+}
+
+.badge-btn.github:hover {
+	background-color: #000000;
+}
+
+.badge-btn.linkedin {
+	background-color: #0a66c2;
+}
+
+.badge-btn.linkedin:hover {
+	background-color: #004182;
+}
+
+/* Animasyonlar */
+@-webkit-keyframes fadein {
+	from {
+		bottom: 0;
+		opacity: 0;
+	}
+
+	to {
+		bottom: 30px;
+		opacity: 1;
+	}
+}
+
+@keyframes fadein {
+	from {
+		bottom: 0;
+		opacity: 0;
+	}
+
+	to {
+		bottom: 30px;
+		opacity: 1;
+	}
+}
+
+@-webkit-keyframes fadeout {
+	from {
+		bottom: 30px;
+		opacity: 1;
+	}
+
+	to {
+		bottom: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes fadeout {
+	from {
+		bottom: 30px;
+		opacity: 1;
+	}
+
+	to {
+		bottom: 0;
+		opacity: 0;
+	}
+}
+
+.welcome-container {
+	max-width: 800px;
+	margin: auto;
+	text-align: center;
+	background: #ffffff;
+	padding: 40px;
+	border-radius: 12px;
+	border: 1px solid #e5e7eb;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.welcome-container h1 {
+	color: #1f2937;
+	font-size: 32px;
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
+.subtitle {
+	color: #4b5563;
+	font-size: 18px;
+	margin-bottom: 30px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #f3f4f6;
+}
+
+.simple-info p {
+	color: #374151;
+	font-size: 16px;
+	line-height: 1.8;
+	margin-bottom: 15px;
+	text-align: justify;
+}
+
+.test-credentials,
+.tech-stack {
+	background-color: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 25px;
+	margin: 20px 0;
+	text-align: left;
+}
+
+.test-credentials h3,
+.tech-stack h3 {
+	color: #1f2937;
+	font-size: 18px;
+	margin-bottom: 15px;
+	border-bottom: 2px solid #e5e7eb;
+	padding-bottom: 8px;
+	display: inline-block;
+}
+
+.test-credentials p {
+	margin-bottom: 15px;
+	font-size: 15px;
+	text-align: left;
+}
+
+.test-credentials ul {
+	list-style-type: disc;
+	padding-left: 20px;
+}
+
+.test-credentials li {
+	margin-bottom: 12px;
+	color: #4b5563;
+	font-size: 15px;
+}
+
+.tech-stack p {
+	color: #374151;
+	font-weight: 500;
+	font-size: 16px;
+	letter-spacing: 1px;
+	margin: 0;
+	text-align: left;
+}
+
+.usage-notice {
+	background-color: #eff6ff;
+	border: 1px solid #bfdbfe;
+	border-radius: 8px;
+	padding: 25px;
+	margin-top: 30px;
+	text-align: left;
+}
+
+.usage-notice h3 {
+	color: #1e3a8a;
+	font-size: 18px;
+	margin-bottom: 15px;
+	border-bottom: 2px solid #bfdbfe;
+	padding-bottom: 8px;
+	display: inline-block;
+}
+
+.usage-notice p {
+	color: #1e40af;
+	font-size: 14.5px;
+	line-height: 1.7;
+	margin: 0;
+	text-align: left;
+}
+
+.usage-notice strong {
+	color: #1e3a8a;
+	font-weight: 700;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (MOBİL UYUM)
+   ========================================== */
+@media (max-width: 768px) {
+	.navbar {
+		padding: 15px;
+		height: auto;
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.navbar ul {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 15px;
+		padding: 0;
+	}
+
+	.navbar li img {
+		margin-right: 0 !important;
+		margin-bottom: 10px;
+	}
+
+	.auth-buttons {
+		margin-left: 0;
+		width: 100%;
+		justify-content: center;
+		margin-top: 10px;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.auth-buttons li {
+		width: 100%;
+	}
+
+	.auth-buttons a {
+		display: block;
+		text-align: center;
+		width: 100%;
+	}
+
+	.page-section {
+		padding: 220px 20px 40px;
+		/* Navbar mobilde alta doğru uzadığı için sayfa içeriğini daha da aşağı itiyoruz */
+	}
+
+	.products-container {
+		grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+		/* Mobilde ürünleri alt alta tek sıra yapar */
+		gap: 20px;
+	}
+
+	.modal-content {
+		width: 90%;
+		/* Modalları telefona sığdırır */
+		padding: 20px;
+		margin-top: 10%;
+	}
+
+	.about-container {
+		margin: 20px auto;
+		padding: 20px;
+	}
+
+	.about-container h2 {
+		font-size: 24px;
+	}
+
+	/* Sepet sayfasındaki öğelerin mobilde düzgün durması için */
+	#cart-page>div>div {
+		flex-direction: column;
+		text-align: center;
+		gap: 15px;
+	}
+}
