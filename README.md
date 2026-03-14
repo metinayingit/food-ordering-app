@@ -1,5 +1,8 @@
 # 🍔 Food Ordering App
 
+> [!TIP]
+> **🚀 Experience the project live:** [View Live Demo](https://metinayin.com/projects/food-ordering-app/)
+
 ## 📖 About The Project
 This project is a modern, responsive, and dynamic **B2C Food Delivery and Ordering Application**. Built as a comprehensive full-stack learning project, it focuses on delivering a seamless user experience (UX) from menu browsing to checkout, mimicking real-world e-commerce mechanics.
 
